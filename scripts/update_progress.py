@@ -13,10 +13,8 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SETS = 'abcdef'
-# 회차 키 → 디렉터리. 시뮬레이터 복습 회차는 진행 표에만 들어가고 도메인별 자신감(A~F 칸)에는 들어가지 않는다
+# 회차 키 → 디렉터리
 DIRS = {s: f'mock_exam_{s}' for s in SETS}
-DIRS['simA'] = 'CKA 시뮬레이터 A'
-DIRS['simB'] = 'CKA 시뮬레이터 B'
 DOMAINS = [
     'Troubleshooting',
     'Cluster Architecture, Installation & Configuration',
