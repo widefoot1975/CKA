@@ -5,14 +5,14 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Services & Networking (20%) |
 | Points | — (Preview, not scored) |
-| Host | `ssh k8s-c1` → `ssh cp01`, then `sudo -i` |
+| Host | `controlplane` (root) |
 | Target time | 8 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `cp01` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
-**클러스터 전체 설정을 바꾸는 문제입니다.** 가능하면 스냅샷을 떠 두거나 버려도 되는 클러스터에서 푸세요. `cp01` 에서 root로 실행하며, 처음 실행할 때 `kube-apiserver.yaml`·`kube-controller-manager.yaml` 원본을 `/root/sa-p3-backup` 에 보관한다. `cleanup.sh` 는 기본 ServiceCIDR `kubernetes` 를 지우지 않았을 때만 플래그와 ServiceCIDR을 원래대로 돌린다. 지웠다면(Terminating 상태) 새 범위를 그대로 두고 상태만 알려 준다. 그 상태에서 옛 범위로 되돌리면 Service에 IP를 줄 범위가 없어진다.
+**클러스터 전체 설정을 바꾸는 문제입니다.** Killercoda 세션은 버려도 되므로, 꼬이면 새 세션을 여는 것이 가장 빠릅니다. `controlplane` 에서 root로 실행하며, 처음 실행할 때 `kube-apiserver.yaml`·`kube-controller-manager.yaml` 원본을 `/root/sa-p3-backup` 에 보관한다. `cleanup.sh` 는 기본 ServiceCIDR `kubernetes` 를 지우지 않았을 때만 플래그와 ServiceCIDR을 원래대로 돌린다. 지웠다면(Terminating 상태) 새 범위를 그대로 두고 상태만 알려 준다. 그 상태에서 옛 범위로 되돌리면 Service에 IP를 줄 범위가 없어진다.
 
 **실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
 
@@ -26,13 +26,13 @@ curl -fsSLO $B/setup.sh && curl -fsSLO $B/cleanup.sh
 </details>
 
 ```bash
-sudo bash setup.sh      # cp01 에서
-sudo bash cleanup.sh    # 실습 후 정리
+bash setup.sh      # controlplane 에서
+bash cleanup.sh    # 실습 후 정리
 ```
 
 ## Task
 
-Work in Namespace `default` on the control plane `cp01`.
+Work in Namespace `default` on the control plane `controlplane`.
 
 1. Create Pod `check-ip` with image `httpd:2-alpine`.
 2. Expose it on port 80 as ClusterIP Service `check-ip-service` and note its IP.

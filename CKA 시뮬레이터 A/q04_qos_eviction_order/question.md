@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Workloads & Scheduling (15%) |
 | Points | 5 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 5 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 namespace `project-c13` 에 리소스 설정이 서로 다른 Deployment 다섯 개를 만든다. requests·limits 가 같은 것, 다른 것, 아예 없는 것이 섞여 있다.
 

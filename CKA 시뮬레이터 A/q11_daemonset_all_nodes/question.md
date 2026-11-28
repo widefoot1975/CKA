@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Workloads & Scheduling (15%) |
 | Points | 6 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 6 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 namespace `project-tiger` 를 만들고(있으면 그대로) 이전 실습의 DaemonSet `ds-important` 만 지운다. 이 namespace는 q12·q17 도 쓴다. 노드 taint를 함께 출력하니 컨트롤 플레인 taint 키를 확인한다.
 

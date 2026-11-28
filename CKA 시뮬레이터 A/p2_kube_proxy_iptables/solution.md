@@ -10,7 +10,7 @@
 >
 > 1. Create Pod `p2-pod` with image `nginx:1-alpine`.
 > 2. Create ClusterIP Service `p2-service` exposing the Pod on port 3000 to target port 80.
-> 3. Write the iptables rules on node `cp01` that belong to `p2-service` into `/opt/course/p2/iptables.txt`.
+> 3. Write the iptables rules on node `controlplane` that belong to `p2-service` into `/opt/course/p2/iptables.txt`.
 > 4. Delete the Service and confirm those rules disappear.
 
 **해석**
@@ -19,7 +19,7 @@ kube-proxy가 노드를 제대로 프로그래밍하는지 확인한다. Namespa
 
 1. 이미지 `nginx:1-alpine` 으로 Pod `p2-pod` 를 만든다.
 2. Pod를 포트 3000 → 대상 포트 80 으로 노출하는 ClusterIP Service `p2-service` 를 만든다.
-3. 노드 `cp01` 에서 `p2-service` 에 해당하는 iptables 규칙을 `/opt/course/p2/iptables.txt` 에 쓴다.
+3. 노드 `controlplane` 에서 `p2-service` 에 해당하는 iptables 규칙을 `/opt/course/p2/iptables.txt` 에 쓴다.
 4. Service를 지우고 그 규칙이 사라지는지 확인한다.
 
 ## 모범 풀이

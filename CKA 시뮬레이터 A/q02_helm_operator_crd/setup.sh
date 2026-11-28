@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # q02 — Install an operator with Helm and create its custom resource · 사전 환경 설정
-# 실행: bash setup.sh   (k8s-c1 에서 실행, 여러 번 실행해도 안전)
+# 실행: bash setup.sh   (controlplane 에서 실행, 여러 번 실행해도 안전)
 set -euo pipefail
 
 course_dir() {   # /opt/course/<n> 를 비우고 다시 만든다 (쓰기 권한이 없으면 sudo)
   rm -rf "$1" 2>/dev/null || sudo rm -rf "$1"
   mkdir -p "$1" 2>/dev/null || { sudo mkdir -p "$1"; sudo chown "$(id -u):$(id -g)" "$1"; }
 }
-command -v helm >/dev/null || { echo "helm 이 필요합니다"; exit 1; }
+# 0) helm 이 없으면 설치 (Killercoda 에는 보통 있다)
+command -v helm >/dev/null || curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 
 # 1) 차트 저장소 — 이미 있으면 갱신만
 helm repo add minio https://operator.min.io >/dev/null 2>&1 || true

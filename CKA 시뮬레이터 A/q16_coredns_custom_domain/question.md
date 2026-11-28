@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Services & Networking (20%) |
 | Points | 6 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 6 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 처음 실행할 때 지금의 Corefile을 `~/.sa16-Corefile` 에 보관하고, 이전 실습이 남긴 `custom-domain` 이 있으면 원래대로 돌린다. `cleanup.sh` 는 보관한 Corefile로 되돌리고 CoreDNS를 재시작한다.
 

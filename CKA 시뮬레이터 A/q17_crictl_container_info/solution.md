@@ -6,21 +6,21 @@
 
 **원문**
 
-> Worker nodes are reachable from `k8s-c1` via `ssh <node name>`.
+> Worker nodes are reachable from `controlplane` via `ssh <node name>`.
 >
 > 1. In Namespace `project-tiger`, create Pod `tigers-reunite` (image `httpd:2-alpine`) with labels `pod=container` and `container=pod`.
 > 2. Find the node the Pod is scheduled on, log in to it and locate the Pod's container with `crictl`.
-> 3. Write the container ID and its `info.runtimeType` to `/opt/course/17/pod-container.txt` on `k8s-c1`.
-> 4. Write the container's logs to `/opt/course/17/pod-container.log` on `k8s-c1`.
+> 3. Write the container ID and its `info.runtimeType` to `/opt/course/17/pod-container.txt` on `controlplane`.
+> 4. Write the container's logs to `/opt/course/17/pod-container.log` on `controlplane`.
 
 **해석**
 
-워커 노드는 `k8s-c1` 에서 `ssh <노드 이름>` 으로 접속한다.
+워커 노드는 `controlplane` 에서 `ssh <노드 이름>` 으로 접속한다.
 
 1. Namespace `project-tiger` 에 라벨 `pod=container`, `container=pod` 를 가진 Pod `tigers-reunite`(이미지 `httpd:2-alpine`)를 만든다.
 2. Pod가 스케줄된 노드를 찾아 접속한 뒤 `crictl` 로 그 Pod의 컨테이너를 찾는다.
-3. 컨테이너 ID와 `info.runtimeType` 을 `k8s-c1` 의 `/opt/course/17/pod-container.txt` 에 쓴다.
-4. 컨테이너 로그를 `k8s-c1` 의 `/opt/course/17/pod-container.log` 에 쓴다.
+3. 컨테이너 ID와 `info.runtimeType` 을 `controlplane` 의 `/opt/course/17/pod-container.txt` 에 쓴다.
+4. 컨테이너 로그를 `controlplane` 의 `/opt/course/17/pod-container.log` 에 쓴다.
 
 ## 모범 풀이
 
@@ -36,7 +36,7 @@ crictl logs <ID>
 exit; exit
 ```
 
-결과 파일은 **`k8s-c1` 에** 만들어야 하므로 값을 복사해 돌아와서 씁니다. 또는 ssh로 원격 실행해 바로 리다이렉트합니다.
+결과 파일은 **`controlplane` 에** 만들어야 하므로 값을 복사해 돌아와서 씁니다. 또는 ssh로 원격 실행해 바로 리다이렉트합니다.
 
 ```bash
 echo "<ID> io.containerd.runc.v2" > /opt/course/17/pod-container.txt

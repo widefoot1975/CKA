@@ -5,14 +5,14 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Troubleshooting (30%) |
 | Points | 4 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 5 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
-`/opt/course/7` 디렉터리를 만들고 metrics-server가 응답하는지 확인한다. `kubectl top` 이 실패하면 metrics-server부터 설치해야 한다.
+`/opt/course/7` 디렉터리를 만들고, metrics-server가 없으면 설치한다(Killercoda에는 기본으로 없다). q05 의 HPA 도 이 metrics-server를 쓰므로 cleanup은 지우지 않는다.
 
 **실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
 

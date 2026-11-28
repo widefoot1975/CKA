@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # q08 — Bring an outdated node to the control plane version and join it · 사전 환경 설정
-# 실행: bash setup.sh   (cp01 → worker03 순서로 root 로, 인자 없이 실행하면 사용법)
+# 실행: bash setup.sh   (controlplane → node01 순서로 root 로, 인자 없이 실행하면 사용법)
 set -euo pipefail
 
 export KUBECONFIG=${KUBECONFIG:-/etc/kubernetes/admin.conf}
-NODE=${NODE:-worker03}
+NODE=${NODE:-node01}
 LABELS=/root/sa08-node-labels
 [ "$(id -u)" -eq 0 ] || { echo "root 로 실행하세요 (sudo -i)"; exit 1; }
 
 case "${1:-}" in
 prepare)
   if ! kubectl get node "$NODE" >/dev/null 2>&1; then
-    [ -f "$LABELS" ] && { echo "$NODE 는 이미 빠져 있습니다. 다음: $NODE 에서 sudo bash setup.sh fail"; exit 0; }
+    [ -f "$LABELS" ] && { echo "$NODE 는 이미 빠져 있습니다. 다음: $NODE 에서 bash setup.sh fail"; exit 0; }
     echo "노드 $NODE 가 없습니다. NODE=<이름> 으로 지정하세요"; kubectl get nodes; exit 1
   fi
   if kubectl get node "$NODE" -o jsonpath='{.metadata.labels}' | grep -q 'node-role.kubernetes.io/control-plane'; then
@@ -22,12 +22,12 @@ prepare)
   kubectl drain "$NODE" --ignore-daemonsets --delete-emptydir-data --force --timeout=180s
   kubectl delete node "$NODE"
   kubectl get nodes
-  echo "다음: $NODE 에서 sudo bash setup.sh fail"
+  echo "다음: $NODE 에서 bash setup.sh fail"
   ;;
 fail)
   [ -f /etc/kubernetes/manifests/kube-apiserver.yaml ] && { echo "컨트롤 플레인입니다. 워커에서 실행하세요"; exit 1; }
   if [ -f /etc/kubernetes/kubelet.conf ]; then
-    read -r -p "$(hostname) 를 kubeadm reset 합니다. cp01 에서 prepare 를 먼저 했나요? 계속하려면 yes: " ans
+    read -r -p "$(hostname) 를 kubeadm reset 합니다. controlplane 에서 prepare 를 먼저 했나요? 계속하려면 yes: " ans
     [ "$ans" = yes ] || { echo "취소했습니다"; exit 1; }
     kubeadm reset -f
     rm -rf /etc/cni/net.d/* "$HOME/.kube"
@@ -58,8 +58,8 @@ fail)
   ls /etc/kubernetes/kubelet.conf 2>/dev/null || echo "kubelet.conf 없음 (아직 join 안 됨)"
   ;;
 *)
-  echo "사용법: sudo bash setup.sh prepare   (cp01)"
-  echo "        sudo bash setup.sh fail      (worker03)"
+  echo "사용법: bash setup.sh prepare   (controlplane)"
+  echo "        bash setup.sh fail      (node01)"
   exit 1
   ;;
 esac

@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Storage (10%) |
 | Points | 6 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 6 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 namespace `project-t230` 를 새로 만들고 이전 실습의 PV `safari-pv` 를 지운다. 클러스터에 default StorageClass가 있으면 풀이의 주의 문단을 참고한다.
 

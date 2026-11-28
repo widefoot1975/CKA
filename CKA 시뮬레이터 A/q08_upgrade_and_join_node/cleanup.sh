@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # q08 — Bring an outdated node to the control plane version and join it · 실습 후 정리
-# 실행: bash cleanup.sh   (cp01 → worker03 순서로 root 로, 인자 없이 실행하면 사용법)
+# 실행: bash cleanup.sh   (controlplane → node01 순서로 root 로, 인자 없이 실행하면 사용법)
 set -euo pipefail
 
 export KUBECONFIG=${KUBECONFIG:-/etc/kubernetes/admin.conf}
-NODE=${NODE:-worker03}
+NODE=${NODE:-node01}
 LABELS=/root/sa08-node-labels
 [ "$(id -u)" -eq 0 ] || { echo "root 로 실행하세요 (sudo -i)"; exit 1; }
 
@@ -20,7 +20,7 @@ worker)
     systemctl daemon-reload && systemctl restart kubelet
   fi
   kubelet --version
-  [ -f /etc/kubernetes/kubelet.conf ] || echo "아직 join 전입니다. cp01 에서 sudo bash cleanup.sh cp 로 join 명령을 받으세요"
+  [ -f /etc/kubernetes/kubelet.conf ] || echo "아직 join 전입니다. controlplane 에서 bash cleanup.sh cp 로 join 명령을 받으세요"
   ;;
 cp)
   if ! kubectl get node "$NODE" >/dev/null 2>&1; then
@@ -36,8 +36,8 @@ cp)
   kubectl get nodes -o wide
   ;;
 *)
-  echo "사용법: sudo bash cleanup.sh worker  (worker03, 먼저)"
-  echo "        sudo bash cleanup.sh cp      (cp01, 그다음)"
+  echo "사용법: bash cleanup.sh worker  (node01, 먼저)"
+  echo "        bash cleanup.sh cp      (controlplane, 그다음)"
   exit 1
   ;;
 esac

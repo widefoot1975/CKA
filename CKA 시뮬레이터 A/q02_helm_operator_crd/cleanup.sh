@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # q02 — Install an operator with Helm and create its custom resource · 실습 후 정리
-# 실행: bash cleanup.sh   (k8s-c1 에서 실행, 여러 번 실행해도 안전)
+# 실행: bash cleanup.sh   (controlplane 에서 실행, 여러 번 실행해도 안전)
 set -euo pipefail
 
 kubectl -n minio delete tenant --all --ignore-not-found 2>/dev/null || true

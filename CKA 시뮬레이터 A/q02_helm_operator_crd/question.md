@@ -5,14 +5,14 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Cluster Architecture, Installation & Configuration (25%) |
 | Points | 7 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 7 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
-`helm` 이 필요하다. MinIO 차트 저장소(`minio`)를 등록하고, 이전 실습의 릴리스와 namespace `minio` 를 지운 뒤 `/opt/course/2/minio-tenant.yaml` 에 `features` 블록만 있는 Tenant 매니페스트를 둔다. MinIO 자체가 정상 동작할 필요는 없다.
+`helm` 이 없으면 설치한다. MinIO 차트 저장소(`minio`)를 등록하고, 이전 실습의 릴리스와 namespace `minio` 를 지운 뒤 `/opt/course/2/minio-tenant.yaml` 에 `features` 블록만 있는 Tenant 매니페스트를 둔다. MinIO 자체가 정상 동작할 필요는 없다.
 
 **실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
 

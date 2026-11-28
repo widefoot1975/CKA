@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Workloads & Scheduling (15%) |
 | Points | 8 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 8 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 `/opt/course/5/api-gateway` 에 `base` 와 `staging`·`prod` overlay를 만들고 두 overlay를 클러스터에 적용해 둔다. 각 overlay는 ConfigMap `horizontal-scaling-config` 의 값을 패치한다. HPA가 실제로 스케일하려면 metrics-server가 있어야 하지만 문제 채점에는 필요 없다.
 

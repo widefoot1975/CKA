@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # q15 — Restrict a backend to two database ports with an egress policy · 사전 환경 설정
-# 실행: bash setup.sh   (k8s-c1 에서 실행, 여러 번 실행해도 안전)
+# 실행: bash setup.sh   (controlplane 에서 실행, 여러 번 실행해도 안전)
 set -euo pipefail
 
 NS=project-snake

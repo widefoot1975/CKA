@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Cluster Architecture, Installation & Configuration (25%) |
 | Points | 4 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 4 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 `/opt/course/1/kubeconfig` 에 context 세 개(`cluster-admin`, `cluster-w100`, `cluster-w200`)와 사용자 세 명을 가진 kubeconfig를 만든다. 클러스터 주소와 CA는 지금 쓰는 kubeconfig에서 가져오고, 사용자 인증서는 연습용 자체 서명 인증서라 실제 인증에는 쓸 수 없다. 현재 context는 `cluster-w200` 이다.
 

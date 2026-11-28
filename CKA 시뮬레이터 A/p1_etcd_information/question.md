@@ -5,14 +5,14 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Cluster Architecture, Installation & Configuration (25%) |
 | Points | — (Preview, not scored) |
-| Host | `ssh k8s-c1` → `ssh cp01`, then `sudo -i` |
+| Host | `controlplane` (root) |
 | Target time | 5 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `cp01` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
-`cp01` 에서 root로 답안 디렉터리 `/opt/course/p1` 만 만든다.
+`controlplane` 에서 root로 답안 디렉터리 `/opt/course/p1` 만 만든다.
 
 **실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
 
@@ -26,13 +26,13 @@ curl -fsSLO $B/setup.sh && curl -fsSLO $B/cleanup.sh
 </details>
 
 ```bash
-sudo bash setup.sh      # cp01 에서
-sudo bash cleanup.sh    # 실습 후 정리
+bash setup.sh      # controlplane 에서
+bash cleanup.sh    # 실습 후 정리
 ```
 
 ## Task
 
-Gather facts about the etcd instance running on `cp01` and write them to `/opt/course/p1/etcd-info.txt`.
+Gather facts about the etcd instance running on `controlplane` and write them to `/opt/course/p1/etcd-info.txt`.
 
 1. The location of the etcd server private key.
 2. The expiry date of the etcd server certificate.

@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Workloads & Scheduling (15%) |
 | Points | 3 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 3 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 namespace `project-h800` 에 StatefulSet `o3db`(레플리카 2)와 헤드리스 Service, 그리고 이름이 비슷한 Deployment `o3-api` 하나를 만든다.
 

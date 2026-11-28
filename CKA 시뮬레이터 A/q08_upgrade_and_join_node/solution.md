@@ -6,14 +6,14 @@
 
 **원문**
 
-> Node `worker03` runs an older Kubernetes version and has not joined the cluster yet. You can reach it with `ssh worker03` from `k8s-c1`.
+> Node `node01` runs an older Kubernetes version and has not joined the cluster yet. You can reach it with `ssh node01` from `controlplane`.
 >
 > 1. Upgrade the Kubernetes packages on the node to exactly the version the control plane runs.
 > 2. Join the node to the cluster with kubeadm.
 
 **해석**
 
-노드 `worker03` 은 구버전 쿠버네티스가 깔려 있고 아직 클러스터에 조인되지 않았다. `k8s-c1` 에서 `ssh worker03` 로 접속할 수 있다.
+노드 `node01` 은 구버전 쿠버네티스가 깔려 있고 아직 클러스터에 조인되지 않았다. `controlplane` 에서 `ssh node01` 로 접속할 수 있다.
 
 1. 노드의 쿠버네티스 패키지를 컨트롤 플레인과 정확히 같은 버전으로 올린다.
 2. kubeadm으로 노드를 클러스터에 조인한다.
@@ -22,9 +22,9 @@
 
 ```bash
 # 컨트롤 플레인에서 목표 버전 확인
-kubectl get node            # 예: v1.34.x
+kubectl get node            # 예: v1.37.x
 
-ssh worker03
+ssh node01
 sudo -i
 kubeadm version; kubelet --version; kubectl version --client
 ```
@@ -46,7 +46,7 @@ exit; exit
 sudo kubeadm token create --print-join-command
 
 # 노드에서 실행
-ssh worker03
+ssh node01
 sudo kubeadm join <apiserver>:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>
 ```
 
@@ -55,7 +55,7 @@ sudo kubeadm join <apiserver>:6443 --token <token> --discovery-token-ca-cert-has
 ## 검증
 
 ```bash
-kubectl get node -o wide     # worker03 Ready, VERSION 이 컨트롤 플레인과 같음
+kubectl get node -o wide     # node01 Ready, VERSION 이 컨트롤 플레인과 같음
 ```
 
 ## 오답 원인 / 배운 점

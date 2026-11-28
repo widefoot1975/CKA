@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Services & Networking (20%) |
 | Points | 8 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 8 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 Gateway API CRD와 NGINX Gateway Fabric(NodePort 데이터 플레인)을 설치하고 namespace `project-r500` 에 Gateway `main` 과 백엔드 두 개(`web-desktop`, `web-mobile`, 각각 `desktop`·`mobile` 문자열을 응답)를 만든다. 옛 Ingress 매니페스트는 `/opt/course/13/ingress.yaml` 에 파일로만 둔다. Gateway 주소는 `/opt/course/13/gateway-url` 에 적고, 권한이 있으면 `/etc/hosts` 에 `r500.gateway` 를 등록한다. NGINX Gateway Fabric은 b08 등 다른 Gateway 문제에서도 쓰므로 cleanup이 지우지 않는다.
 

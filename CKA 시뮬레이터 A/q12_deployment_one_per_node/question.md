@@ -5,14 +5,14 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Workloads & Scheduling (15%) |
 | Points | 7 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 7 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
-namespace `project-tiger` 를 만들고(있으면 그대로) 이전 실습의 Deployment `deploy-important` 만 지운다. 스케줄 가능한 워커 수를 출력하니, 레플리카 수는 그보다 하나 많게 정한다.
+namespace `project-tiger` 를 만들고(있으면 그대로) 이전 실습의 Deployment `deploy-important` 만 지운다. Pod를 받을 수 있는 노드 수를 출력하니, 레플리카 수는 그보다 하나 많게 정한다. Killercoda 컨트롤 플레인에 taint가 없으면 그 노드도 센다.
 
 **실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
 
@@ -32,9 +32,9 @@ bash cleanup.sh    # 실습 후 정리
 
 ## Task
 
-Work in Namespace `project-tiger`. setup.sh prints how many worker nodes can take Pods.
+Work in Namespace `project-tiger`. setup.sh prints how many nodes can take Pods.
 
-1. Create Deployment `deploy-important` with one replica more than there are schedulable worker nodes (setup.sh prints the number); the Deployment and its Pods carry the label `id=very-important`.
+1. Create Deployment `deploy-important` with one replica more than there are nodes that can take Pods (setup.sh prints the number); the Deployment and its Pods carry the label `id=very-important`.
 2. The Pod has two containers: `container1` (image `nginx:1-alpine`) and `container2` (image `google/pause`).
 3. At most one Pod of this Deployment may run per worker node; use `topologyKey: kubernetes.io/hostname`. The one extra replica is expected to stay Pending.
 

@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Cluster Architecture, Installation & Configuration (25%) |
 | Points | 6 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 6 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 namespace `project-swan` 에 ServiceAccount `secret-reader` 와 Secret 몇 개를 만들고, 그 SA에 모든 namespace의 Secret을 읽을 수 있는 ClusterRole `sim-a-secret-reader` 를 바인딩한다.
 
@@ -36,7 +36,7 @@ ServiceAccount `secret-reader` exists in Namespace `project-swan`.
 
 1. Create Pod `api-contact` (image `nginx:1-alpine`) in `project-swan` that runs as this ServiceAccount.
 2. From inside the Pod, use `curl` against the Kubernetes API to list all Secrets.
-3. Save the API response to `/opt/course/9/result.json` on `k8s-c1`.
+3. Save the API response to `/opt/course/9/result.json` on `controlplane`.
 
 ## My attempt
 

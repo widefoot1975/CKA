@@ -5,12 +5,12 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Cluster Architecture, Installation & Configuration (25%) |
 | Points | 5 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 5 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
 namespace `project-hamster` 를 만들고(있으면 그대로) 이전 실습의 `processor` SA·Role·RoleBinding만 지운다. 이 namespace는 Preview p2 도 쓰므로 namespace 자체는 지우지 않는다.
 

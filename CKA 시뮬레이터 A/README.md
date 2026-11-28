@@ -11,7 +11,22 @@
 
 문제는 영문(`question.md`), 풀이는 한글(`solution.md`)입니다. `solution.md` 맨 앞에 한글 해석이 있으니, 풀이를 보기 전에 영문을 제대로 읽었는지 먼저 대조하세요.
 
-각 문제는 `## Setup` 의 `setup.sh` 로 상황을 만든 뒤, 메타 표의 `Host` 로 `ssh` 해서 풉니다. 실습 클러스터(`k8s-c1`, 노드 `cp01`·`worker01~03`)에 맞춰 호스트 이름을 바꿨고, 리소스 이름과 `/opt/course/<번호>` 경로는 시뮬레이터와 같습니다. killer.sh 세션 안에서 풀 때는 setup 없이 시뮬레이터가 알려 주는 호스트로 들어가면 됩니다.
+## 실습 환경 — Killercoda two-node
+
+모든 문항은 **[Killercoda Kubernetes two-node playground](https://killercoda.com/playgrounds/course/kubernetes-playgrounds/two-node)**
+(`controlplane` + `node01`, root 셸)에서 풀 수 있게 고쳤습니다. 노드 작업은 `controlplane` 에서 `ssh node01` 로 들어갑니다.
+리소스 이름과 `/opt/course/<번호>` 경로는 시뮬레이터와 같고, 노드가 두 대뿐이라 몇 문항은 문구를 조금 바꿨습니다(q08 · q12 · q13 · q17).
+
+```bash
+# controlplane 에서 — 한글 깨짐 방지 후 저장소 받기
+export LANG=C.UTF-8 LC_ALL=C.UTF-8
+git clone https://github.com/widefoot1975/CKA.git && cd "CKA/CKA 시뮬레이터 A"
+cd q01_kubeconfig_contexts && bash setup.sh
+```
+
+각 문제는 `## Setup` 의 `setup.sh` 로 상황을 만든 뒤 풉니다. Killercoda 세션에는 시간 제한이 있어, 세션이 끝나면 setup 부터 다시 해야 합니다.
+`q07` 은 metrics-server를, `q13` 은 Gateway API와 NGINX Gateway Fabric을 설치합니다. `q08`(node01 reset)과 `p3`(Service CIDR 변경)는
+클러스터를 크게 바꾸므로 세션 마지막에 푸세요. killer.sh 세션 안에서 풀 때는 setup 없이 시뮬레이터가 알려 주는 호스트로 들어가면 됩니다.
 
 > 공개 저장소이므로 killer.sh 의 문제 원문과 해설은 옮기지 않았습니다. 풀이와 스크립트는 직접 작성했고 살아 있는 클러스터에서
 > 실행 검증하지 않았습니다(`bash -n` 과 yaml 파싱만 확인). 시뮬레이터의 공식 해설과 대조해 보세요.

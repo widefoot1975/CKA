@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # q01 — Extract information from a kubeconfig file · 사전 환경 설정
-# 실행: bash setup.sh   (k8s-c1 에서 실행, 여러 번 실행해도 안전)
+# 실행: bash setup.sh   (controlplane 에서 실행, 여러 번 실행해도 안전)
 set -euo pipefail
 
 course_dir() {   # /opt/course/<n> 를 비우고 다시 만든다 (쓰기 권한이 없으면 sudo)

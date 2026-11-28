@@ -5,14 +5,14 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Cluster Architecture, Installation & Configuration (25%) |
 | Points | 8 |
-| Host | `ssh k8s-c1` → `ssh cp01` and `ssh worker03`, then `sudo -i` |
+| Host | `controlplane` → `ssh node01` (root) |
 | Target time | 8 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 두 노드에서 차례로 root(`sudo -i`)로 실행한다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 두 노드에서 차례로 root로 실행한다. 여러 번 실행해도 안전하다.
 
-이미 join 된 워커 하나를 빼서 "버전이 낮고 아직 join 안 한 노드"를 만든다. `cp01` 에서 노드를 drain 하고 Node 오브젝트를 지운 뒤, 워커에서 `kubeadm reset` 하고 kubelet·kubectl을 저장소에 있는 바로 아래 버전으로 내린다. 저장소에 더 낮은 버전이 없으면 버전은 그대로 두고 join 연습만 된다. 워커 이름이 `worker03` 이 아니면 두 단계 모두 `NODE=<이름>` 을 앞에 붙이고, 문제의 `worker03` 도 그 이름으로 읽는다. 원래 노드 라벨은 `cp01` 의 `/root/sa08-node-labels` 에 보관한다.
+이미 join 된 워커 하나를 빼서 "버전이 낮고 아직 join 안 한 노드"를 만든다. `controlplane` 에서 노드를 drain 하고 Node 오브젝트를 지운 뒤, 워커에서 `kubeadm reset` 하고 kubelet·kubectl을 저장소에 있는 바로 아래 버전으로 내린다. 저장소에 더 낮은 버전이 없으면 버전은 그대로 두고 join 연습만 된다. 워커 이름이 `node01` 이 아니면 두 단계 모두 `NODE=<이름>` 을 앞에 붙이고, 문제의 `node01` 도 그 이름으로 읽는다. 원래 노드 라벨은 `controlplane` 의 `/root/sa08-node-labels` 에 보관한다. `node01` 에는 스크립트가 없으므로 아래 "내려받기" 명령으로 받아서 실행한다.
 
 **실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
 
@@ -26,15 +26,15 @@ curl -fsSLO $B/setup.sh && curl -fsSLO $B/cleanup.sh
 </details>
 
 ```bash
-sudo bash setup.sh prepare    # cp01 에서 — 라벨 보관, drain, Node 삭제
-sudo bash setup.sh fail       # worker03 에서 — yes 를 입력하면 reset 하고 kubelet·kubectl 을 낮춘다
-sudo bash cleanup.sh worker   # worker03 에서 — 실습 후, 패키지를 kubeadm 버전으로 맞춘다 (먼저)
-sudo bash cleanup.sh cp       # cp01 에서 — 그다음, 라벨 원복 (join 전이면 join 명령을 만들어 준다)
+bash setup.sh prepare    # controlplane 에서 — 라벨 보관, drain, Node 삭제
+bash setup.sh fail       # node01 에서 — yes 를 입력하면 reset 하고 kubelet·kubectl 을 낮춘다
+bash cleanup.sh worker   # node01 에서 — 실습 후, 패키지를 kubeadm 버전으로 맞춘다 (먼저)
+bash cleanup.sh cp       # controlplane 에서 — 그다음, 라벨 원복 (join 전이면 join 명령을 만들어 준다)
 ```
 
 ## Task
 
-Node `worker03` runs an older Kubernetes version and has not joined the cluster yet. You can reach it with `ssh worker03` from `k8s-c1`.
+Node `node01` runs an older Kubernetes version and has not joined the cluster yet. You can reach it with `ssh node01` from `controlplane`.
 
 1. Upgrade the Kubernetes packages on the node to exactly the version the control plane runs.
 2. Join the node to the cluster with kubeadm.

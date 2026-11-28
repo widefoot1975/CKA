@@ -5,14 +5,14 @@
 | Exam | CKA 시뮬레이터 A |
 | Domain | Services & Networking (20%) |
 | Points | 7 |
-| Host | `ssh k8s-c1` |
+| Host | `controlplane` |
 | Target time | 7 min |
 
 ## Setup — 사전 환경 설정
 
-문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+문제를 풀기 전에 `controlplane` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
 
-namespace `project-snake` 에 Pod 네 개를 만든다. `backend-0` 은 `curl` 이 있는 nginx이고, `db1-0`·`db2-0`·`vault-0` 은 각각 1111·2222·3333 포트에서 문자열을 응답한다. **NetworkPolicy를 실제로 적용하는 CNI(Calico, Cilium 등)여야** 차단이 확인된다.
+namespace `project-snake` 에 Pod 네 개를 만든다. `backend-0` 은 `curl` 이 있는 nginx이고, `db1-0`·`db2-0`·`vault-0` 은 각각 1111·2222·3333 포트에서 문자열을 응답한다. **NetworkPolicy를 실제로 적용하는 CNI여야** 차단이 확인된다. 정책을 만든 뒤에도 vault 접속이 되면 `kubectl -n kube-system get pod` 로 CNI가 Calico·Canal·Cilium 계열인지 확인한다.
 
 **실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
 

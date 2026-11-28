@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # q13 — Migrate Ingress rules to an HTTPRoute with header matching · 사전 환경 설정
-# 실행: bash setup.sh   (k8s-c1 에서 실행, 여러 번 실행해도 안전)
+# 실행: bash setup.sh   (controlplane 에서 실행, 여러 번 실행해도 안전)
 set -euo pipefail
 
 course_dir() {   # /opt/course/<n> 를 비우고 다시 만든다 (쓰기 권한이 없으면 sudo)
@@ -104,11 +104,11 @@ done
 [ -n "$NP" ] || { echo "Service main-nginx 가 생기지 않았습니다: kubectl -n $NS get svc,gateway 확인"; exit 1; }
 IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
 echo "http://r500.gateway:$NP" > "$D/gateway-url"
-if [ -w /etc/hosts ] || sudo -n true 2>/dev/null; then
-  sudo sed -i '/ r500\.gateway$/d' /etc/hosts
-  echo "$IP r500.gateway" | sudo tee -a /etc/hosts >/dev/null
+if [ -w /etc/hosts ]; then
+  sed -i '/ r500\.gateway$/d' /etc/hosts
+  echo "$IP r500.gateway" >> /etc/hosts
 else
-  echo "주의: /etc/hosts 에 '$IP r500.gateway' 를 직접 추가하세요"
+  echo "주의: /etc/hosts 에 '$IP r500.gateway' 를 직접 추가하세요 (root 로 실행하면 자동)"
 fi
 
 # 시작 상태 확인: 라우트가 없으니 404
