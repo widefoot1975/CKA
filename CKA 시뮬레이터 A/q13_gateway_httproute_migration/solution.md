@@ -6,19 +6,19 @@
 
 **원문**
 
-> Project r500 is moving from an Ingress to the Gateway API. The old Ingress manifest is at `/opt/course/13/ingress.yaml`. A Gateway already exists in Namespace `project-r500` and is reachable at `http://r500.gateway:30080`.
+> Project r500 is moving from an Ingress to the Gateway API. The old Ingress manifest is at `/opt/course/13/ingress.yaml`. A Gateway already exists in Namespace `project-r500` and is reachable at the URL stored in `/opt/course/13/gateway-url` (`http://r500.gateway:<NodePort>`).
 >
 > 1. Create HTTPRoute `traffic-director` in `project-r500`, attached to the existing Gateway, that reproduces the routes of the old Ingress.
 > 2. Add path `/auto`: requests whose `User-Agent` header is exactly `mobile` go to the mobile backend, all other requests go to the desktop backend.
-> 3. Confirm with `curl r500.gateway:30080/desktop`, `/mobile`, `/auto -H "User-Agent: mobile"` and plain `/auto`.
+> 3. Confirm with `U=$(cat /opt/course/13/gateway-url)` and then `curl $U/desktop`, `curl $U/mobile`, `curl $U/auto -H "User-Agent: mobile"` and plain `curl $U/auto`.
 
 **해석**
 
-Project r500 이 Ingress에서 Gateway API로 옮긴다. 기존 Ingress 매니페스트는 `/opt/course/13/ingress.yaml` 에 있다. Namespace `project-r500` 에 Gateway가 이미 있고 `http://r500.gateway:30080` 으로 접근된다.
+Project r500 이 Ingress에서 Gateway API로 옮긴다. 기존 Ingress 매니페스트는 `/opt/course/13/ingress.yaml` 에 있다. Namespace `project-r500` 에 Gateway가 이미 있고 `/opt/course/13/gateway-url` 에 적힌 주소(`http://r500.gateway:<NodePort>`)로 접근된다.
 
 1. 기존 Gateway에 붙는 HTTPRoute `traffic-director` 를 `project-r500` 에 만들어 예전 Ingress의 라우트를 그대로 재현한다.
 2. 경로 `/auto` 를 추가한다: `User-Agent` 헤더가 정확히 `mobile` 이면 mobile 백엔드로, 나머지는 모두 desktop 백엔드로 보낸다.
-3. `curl r500.gateway:30080/desktop`, `/mobile`, `/auto -H "User-Agent: mobile"`, 그냥 `/auto` 로 확인한다.
+3. `U=$(cat /opt/course/13/gateway-url)` 후 `curl $U/desktop`, `curl $U/mobile`, `curl $U/auto -H "User-Agent: mobile"`, 그냥 `curl $U/auto` 로 확인한다.
 
 ## 모범 풀이
 
@@ -68,10 +68,11 @@ Gateway API는 더 구체적인 매치(헤더 포함)를 우선하므로 두 `/a
 ## 검증
 
 ```bash
-curl -s r500.gateway:30080/desktop
-curl -s r500.gateway:30080/mobile
-curl -s r500.gateway:30080/auto -H "User-Agent: mobile"   # mobile 응답
-curl -s r500.gateway:30080/auto                           # desktop 응답
+U=$(cat /opt/course/13/gateway-url)
+curl -s $U/desktop
+curl -s $U/mobile
+curl -s $U/auto -H "User-Agent: mobile"   # mobile 응답
+curl -s $U/auto                           # desktop 응답
 kubectl -n project-r500 describe httproute traffic-director | grep -A5 Conditions   # Accepted True
 ```
 

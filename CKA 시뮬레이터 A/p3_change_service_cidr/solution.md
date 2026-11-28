@@ -6,7 +6,7 @@
 
 **원문**
 
-> Work in Namespace `default` on the control plane `cka9412`.
+> Work in Namespace `default` on the control plane `cp01`.
 >
 > 1. Create Pod `check-ip` with image `httpd:2-alpine`.
 > 2. Expose it on port 80 as ClusterIP Service `check-ip-service` and note its IP.
@@ -15,7 +15,7 @@
 
 **해석**
 
-컨트롤 플레인 `cka9412` 의 Namespace `default` 에서 작업한다.
+컨트롤 플레인 `cp01` 의 Namespace `default` 에서 작업한다.
 
 1. 이미지 `httpd:2-alpine` 으로 Pod `check-ip` 를 만든다.
 2. 포트 80의 ClusterIP Service `check-ip-service` 로 노출하고 IP를 기록한다.

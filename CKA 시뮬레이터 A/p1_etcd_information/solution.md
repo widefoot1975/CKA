@@ -6,7 +6,7 @@
 
 **원문**
 
-> Gather facts about the etcd instance running on `cka9412` and write them to `/opt/course/p1/etcd-info.txt`.
+> Gather facts about the etcd instance running on `cp01` and write them to `/opt/course/p1/etcd-info.txt`.
 >
 > 1. The location of the etcd server private key.
 > 2. The expiry date of the etcd server certificate.
@@ -14,7 +14,7 @@
 
 **해석**
 
-`cka9412` 에서 동작하는 etcd의 정보를 모아 `/opt/course/p1/etcd-info.txt` 에 쓴다.
+`cp01` 에서 동작하는 etcd의 정보를 모아 `/opt/course/p1/etcd-info.txt` 에 쓴다.
 
 1. etcd 서버 개인 키의 위치.
 2. etcd 서버 인증서의 만료일.

@@ -2,15 +2,33 @@
 
 | Item | Value |
 |---|---|
-| Exam | CKA 시뮬레이터 A (본 문항) |
+| Exam | CKA 시뮬레이터 A |
 | Domain | Cluster Architecture, Installation & Configuration (25%) |
-| Host | `ssh cka3962` |
-| Target time | 4 min |
+| Points | 5 |
+| Host | `ssh k8s-c1` |
+| Target time | 5 min |
 
 ## Setup — 사전 환경 설정
 
-이 문항은 **killer.sh CKA Simulator A** 세션의 환경에서 풉니다. 별도 `setup.sh` 는 없습니다.
-작업 전에 반드시 `ssh cka3962` 로 지정 호스트에 들어가고, 끝나면 `exit` 로 베이스 터미널에 돌아옵니다.
+문제를 풀기 전에 `k8s-c1` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+
+namespace `project-hamster` 를 만들고(있으면 그대로) 이전 실습의 `processor` SA·Role·RoleBinding만 지운다. 이 namespace는 Preview p2 도 쓰므로 namespace 자체는 지우지 않는다.
+
+**실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
+
+<details><summary>노드에 저장소가 없을 때 — 스크립트 두 개 내려받기</summary>
+
+```bash
+B=https://raw.githubusercontent.com/widefoot1975/CKA/main/CKA%20%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%ED%84%B0%20A/q10_rbac_create_only
+curl -fsSLO $B/setup.sh && curl -fsSLO $B/cleanup.sh
+```
+
+</details>
+
+```bash
+bash setup.sh      # 환경 만들기
+bash cleanup.sh    # 실습 후 정리
+```
 
 ## Task
 
@@ -28,7 +46,7 @@ Work in Namespace `project-hamster`.
 
 ## Record
 
-<!-- One row per attempt. Score = points earned. The first row is the simulator session itself; later rows are reviews. -->
+<!-- One row per attempt. Score = points earned (0 … Points). The first row is the mock exam itself; later rows are reviews. -->
 
 | Date | Time (min) | Score | Note |
 |---|---|---|---|

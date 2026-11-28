@@ -13,6 +13,9 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SETS = 'abcdef'
+# 회차 키 → 디렉터리. 시뮬레이터 복습 회차는 진행 표에만 들어가고 도메인별 자신감(A~F 칸)에는 들어가지 않는다
+DIRS = {s: f'mock_exam_{s}' for s in SETS}
+DIRS['simA'] = 'CKA 시뮬레이터 A'
 DOMAINS = [
     'Troubleshooting',
     'Cluster Architecture, Installation & Configuration',
@@ -61,7 +64,7 @@ def mark(score, points):
 
 def load_set(s):
     qs = []
-    for d in sorted(glob.glob(os.path.join(ROOT, f'mock_exam_{s}', 'q*', ''))):
+    for d in sorted(glob.glob(os.path.join(ROOT, glob.escape(DIRS[s]), 'q*', ''))):
         q = read_question(os.path.join(d, 'question.md'))
         q['dir'] = os.path.basename(os.path.dirname(d))
         qs.append(q)
@@ -96,7 +99,7 @@ def score_text(sm):
 
 
 def update_set_readme(s, qs, sm):
-    path = os.path.join(ROOT, f'mock_exam_{s}', 'README.md')
+    path = os.path.join(ROOT, DIRS[s], 'README.md')
     lines = open(path, encoding='utf-8').read().split('\n')
     by_dir = {q['dir']: q for q in qs}
     section = None
@@ -149,9 +152,9 @@ def update_root_readme(sums):
             continue
         cs = cells(line)
         if section == '진행 현황' and len(cs) == 9:
-            m = re.search(r'mock_exam_([a-f])', cs[0])
-            if m:
-                sm = sums[m.group(1)]
+            key = next((k for k, d in DIRS.items() if f'[{d}]' in cs[0]), None)
+            if key:
+                sm = sums[key]
                 cs[4] = sm['date']
                 cs[5] = f"{fmt(sm['minutes'])}분" if sm['done'] else ''
                 cs[6] = score_text(sm)
@@ -170,14 +173,14 @@ def update_root_readme(sums):
 
 def main():
     sums = {}
-    for s in SETS:
+    for s in DIRS:
         qs = load_set(s)
         sums[s] = summarize(qs)
         update_set_readme(s, qs, sums[s])
     update_root_readme(sums)
-    for s in SETS:
+    for s in DIRS:
         sm = sums[s]
-        print(f"mock_exam_{s}: {sm['done']}/{sm['total']}문항, {score_text(sm)}")
+        print(f"{DIRS[s]}: {sm['done']}/{sm['total']}문항, {score_text(sm)}")
 
 
 if __name__ == '__main__':

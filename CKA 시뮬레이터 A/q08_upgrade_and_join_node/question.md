@@ -2,19 +2,39 @@
 
 | Item | Value |
 |---|---|
-| Exam | CKA 시뮬레이터 A (본 문항) |
+| Exam | CKA 시뮬레이터 A |
 | Domain | Cluster Architecture, Installation & Configuration (25%) |
-| Host | `ssh cka3962` |
-| Target time | 10 min |
+| Points | 8 |
+| Host | `ssh k8s-c1` → `ssh cp01` and `ssh worker03`, then `sudo -i` |
+| Target time | 8 min |
 
 ## Setup — 사전 환경 설정
 
-이 문항은 **killer.sh CKA Simulator A** 세션의 환경에서 풉니다. 별도 `setup.sh` 는 없습니다.
-작업 전에 반드시 `ssh cka3962` 로 지정 호스트에 들어가고, 끝나면 `exit` 로 베이스 터미널에 돌아옵니다.
+문제를 풀기 전에 `k8s-c1` 에서 두 노드에서 차례로 root(`sudo -i`)로 실행한다. 여러 번 실행해도 안전하다.
+
+이미 join 된 워커 하나를 빼서 "버전이 낮고 아직 join 안 한 노드"를 만든다. `cp01` 에서 노드를 drain 하고 Node 오브젝트를 지운 뒤, 워커에서 `kubeadm reset` 하고 kubelet·kubectl을 저장소에 있는 바로 아래 버전으로 내린다. 저장소에 더 낮은 버전이 없으면 버전은 그대로 두고 join 연습만 된다. 워커 이름이 `worker03` 이 아니면 두 단계 모두 `NODE=<이름>` 을 앞에 붙이고, 문제의 `worker03` 도 그 이름으로 읽는다. 원래 노드 라벨은 `cp01` 의 `/root/sa08-node-labels` 에 보관한다.
+
+**실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
+
+<details><summary>노드에 저장소가 없을 때 — 스크립트 두 개 내려받기</summary>
+
+```bash
+B=https://raw.githubusercontent.com/widefoot1975/CKA/main/CKA%20%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%ED%84%B0%20A/q08_upgrade_and_join_node
+curl -fsSLO $B/setup.sh && curl -fsSLO $B/cleanup.sh
+```
+
+</details>
+
+```bash
+sudo bash setup.sh prepare    # cp01 에서 — 라벨 보관, drain, Node 삭제
+sudo bash setup.sh fail       # worker03 에서 — yes 를 입력하면 reset 하고 kubelet·kubectl 을 낮춘다
+sudo bash cleanup.sh worker   # worker03 에서 — 실습 후, 패키지를 kubeadm 버전으로 맞춘다 (먼저)
+sudo bash cleanup.sh cp       # cp01 에서 — 그다음, 라벨 원복 (join 전이면 join 명령을 만들어 준다)
+```
 
 ## Task
 
-Node `cka3962-node1` runs an older Kubernetes version and has not joined the cluster yet. You can reach it with `ssh cka3962-node1` from `cka3962`.
+Node `worker03` runs an older Kubernetes version and has not joined the cluster yet. You can reach it with `ssh worker03` from `k8s-c1`.
 
 1. Upgrade the Kubernetes packages on the node to exactly the version the control plane runs.
 2. Join the node to the cluster with kubeadm.
@@ -27,7 +47,7 @@ Node `cka3962-node1` runs an older Kubernetes version and has not joined the clu
 
 ## Record
 
-<!-- One row per attempt. Score = points earned. The first row is the simulator session itself; later rows are reviews. -->
+<!-- One row per attempt. Score = points earned (0 … Points). The first row is the mock exam itself; later rows are reviews. -->
 
 | Date | Time (min) | Score | Note |
 |---|---|---|---|

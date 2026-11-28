@@ -10,7 +10,7 @@
 >
 > 1. Create Pod `api-contact` (image `nginx:1-alpine`) in `project-swan` that runs as this ServiceAccount.
 > 2. From inside the Pod, use `curl` against the Kubernetes API to list all Secrets.
-> 3. Save the API response to `/opt/course/9/result.json` on `cka9412`.
+> 3. Save the API response to `/opt/course/9/result.json` on `k8s-c1`.
 
 **해석**
 
@@ -18,7 +18,7 @@ Namespace `project-swan` 에 ServiceAccount `secret-reader` 가 있다.
 
 1. `project-swan` 에 이 ServiceAccount로 동작하는 Pod `api-contact`(이미지 `nginx:1-alpine`)를 만든다.
 2. Pod 안에서 `curl` 로 쿠버네티스 API를 호출해 모든 Secret을 조회한다.
-3. API 응답을 `cka9412` 의 `/opt/course/9/result.json` 에 저장한다.
+3. API 응답을 `k8s-c1` 의 `/opt/course/9/result.json` 에 저장한다.
 
 ## 모범 풀이
 

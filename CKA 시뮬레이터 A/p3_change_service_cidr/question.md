@@ -2,19 +2,37 @@
 
 | Item | Value |
 |---|---|
-| Exam | CKA 시뮬레이터 A (Preview 문항) |
+| Exam | CKA 시뮬레이터 A |
 | Domain | Services & Networking (20%) |
-| Host | `ssh cka9412` |
+| Points | — (Preview, not scored) |
+| Host | `ssh k8s-c1` → `ssh cp01`, then `sudo -i` |
 | Target time | 8 min |
 
 ## Setup — 사전 환경 설정
 
-이 문항은 **killer.sh CKA Simulator A** 세션의 환경에서 풉니다. 별도 `setup.sh` 는 없습니다.
-작업 전에 반드시 `ssh cka9412` 로 지정 호스트에 들어가고, 끝나면 `exit` 로 베이스 터미널에 돌아옵니다.
+문제를 풀기 전에 `cp01` 에서 아래 스크립트로 환경을 만든다. 여러 번 실행해도 안전하다.
+
+**클러스터 전체 설정을 바꾸는 문제입니다.** 가능하면 스냅샷을 떠 두거나 버려도 되는 클러스터에서 푸세요. `cp01` 에서 root로 실행하며, 처음 실행할 때 `kube-apiserver.yaml`·`kube-controller-manager.yaml` 원본을 `/root/sa-p3-backup` 에 보관한다. `cleanup.sh` 는 기본 ServiceCIDR `kubernetes` 를 지우지 않았을 때만 플래그와 ServiceCIDR을 원래대로 돌린다. 지웠다면(Terminating 상태) 새 범위를 그대로 두고 상태만 알려 준다. 그 상태에서 옛 범위로 되돌리면 Service에 IP를 줄 범위가 없어진다.
+
+**실행** · 스크립트: **[setup.sh](setup.sh)** / **[cleanup.sh](cleanup.sh)**
+
+<details><summary>노드에 저장소가 없을 때 — 스크립트 두 개 내려받기</summary>
+
+```bash
+B=https://raw.githubusercontent.com/widefoot1975/CKA/main/CKA%20%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%ED%84%B0%20A/p3_change_service_cidr
+curl -fsSLO $B/setup.sh && curl -fsSLO $B/cleanup.sh
+```
+
+</details>
+
+```bash
+sudo bash setup.sh      # cp01 에서
+sudo bash cleanup.sh    # 실습 후 정리
+```
 
 ## Task
 
-Work in Namespace `default` on the control plane `cka9412`.
+Work in Namespace `default` on the control plane `cp01`.
 
 1. Create Pod `check-ip` with image `httpd:2-alpine`.
 2. Expose it on port 80 as ClusterIP Service `check-ip-service` and note its IP.
@@ -29,7 +47,7 @@ Work in Namespace `default` on the control plane `cka9412`.
 
 ## Record
 
-<!-- One row per attempt. Score = points earned. The first row is the simulator session itself; later rows are reviews. -->
+<!-- One row per attempt. Score = points earned (0 … Points). The first row is the mock exam itself; later rows are reviews. -->
 
 | Date | Time (min) | Score | Note |
 |---|---|---|---|

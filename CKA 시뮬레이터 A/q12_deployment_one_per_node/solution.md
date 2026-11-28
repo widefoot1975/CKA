@@ -6,24 +6,24 @@
 
 **원문**
 
-> Work in Namespace `project-tiger`. There are two worker nodes.
+> Work in Namespace `project-tiger`. setup.sh prints how many worker nodes can take Pods.
 >
-> 1. Create Deployment `deploy-important` with 3 replicas; the Deployment and its Pods carry the label `id=very-important`.
+> 1. Create Deployment `deploy-important` with one replica more than there are schedulable worker nodes (setup.sh prints the number); the Deployment and its Pods carry the label `id=very-important`.
 > 2. The Pod has two containers: `container1` (image `nginx:1-alpine`) and `container2` (image `google/pause`).
-> 3. At most one Pod of this Deployment may run per worker node; use `topologyKey: kubernetes.io/hostname`. With two workers, the third replica is expected to stay Pending.
+> 3. At most one Pod of this Deployment may run per worker node; use `topologyKey: kubernetes.io/hostname`. The one extra replica is expected to stay Pending.
 
 **해석**
 
-Namespace `project-tiger` 에서 작업한다. 워커 노드는 두 대다.
+Namespace `project-tiger` 에서 작업한다. setup.sh 가 Pod를 받을 수 있는 워커 수를 알려 준다.
 
-1. 레플리카 3개의 Deployment `deploy-important` 를 만들고, Deployment와 Pod 모두 라벨 `id=very-important` 를 가진다.
+1. 레플리카가 스케줄 가능한 워커 수보다 하나 많은(setup.sh 가 출력하는 수) Deployment `deploy-important` 를 만들고, Deployment와 Pod 모두 라벨 `id=very-important` 를 가진다.
 2. Pod에는 컨테이너 두 개가 있다: `container1`(이미지 `nginx:1-alpine`), `container2`(이미지 `google/pause`).
-3. 워커 노드 하나에 이 Deployment의 Pod가 최대 하나만 실행되어야 하며 `topologyKey: kubernetes.io/hostname` 을 쓴다. 워커가 두 대이므로 세 번째 레플리카는 Pending으로 남는 것이 정상이다.
+3. 워커 노드 하나에 이 Deployment의 Pod가 최대 하나만 실행되어야 하며 `topologyKey: kubernetes.io/hostname` 을 쓴다. 하나 더 많은 레플리카는 Pending으로 남는 것이 정상이다.
 
 ## 모범 풀이
 
 ```bash
-kubectl -n project-tiger create deploy deploy-important --image=nginx:1-alpine --replicas=3 \
+kubectl -n project-tiger create deploy deploy-important --image=nginx:1-alpine --replicas=<워커 수 + 1> \
   --dry-run=client -o yaml > 12.yaml
 ```
 
@@ -36,7 +36,7 @@ metadata:
   labels:
     id: very-important
 spec:
-  replicas: 3
+  replicas: 4               # 워커 3대 기준. setup.sh 가 알려 준 수
   selector:
     matchLabels:
       id: very-important
@@ -65,7 +65,7 @@ spec:
 ## 검증
 
 ```bash
-kubectl -n project-tiger get deploy deploy-important   # READY 2/3
+kubectl -n project-tiger get deploy deploy-important   # READY <워커 수>/<레플리카>
 kubectl -n project-tiger get pod -l id=very-important -o wide
 kubectl -n project-tiger describe pod <Pending pod> | tail -3   # anti-affinity 때문에 스케줄 불가
 ```

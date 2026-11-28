@@ -6,7 +6,7 @@
 
 **원문**
 
-> A compromised backend Pod was used to reach the whole cluster. In Namespace `project-snake`, the Pods `backend-*`, `db1-*`, `db2-*` and `vault-*` carry an `app` label matching their name prefix and all run plain nginx.
+> A compromised backend Pod was used to reach the whole cluster. In Namespace `project-snake`, the Pods `backend-*`, `db1-*`, `db2-*` and `vault-*` carry an `app` label matching their name prefix. The db and vault Pods answer plain HTTP on their port.
 >
 > 1. Create NetworkPolicy `np-backend` that selects the backend Pods by their `app` label.
 > 2. Allow backend Pods outgoing traffic only to `db1` Pods on TCP 1111 and to `db2` Pods on TCP 2222.
@@ -14,7 +14,7 @@
 
 **해석**
 
-침입자가 해킹된 backend Pod 하나로 클러스터 전체에 접근했다. Namespace `project-snake` 의 `backend-*`, `db1-*`, `db2-*`, `vault-*` Pod는 이름 접두사와 같은 `app` 라벨을 가지며 모두 nginx를 실행한다.
+침입자가 해킹된 backend Pod 하나로 클러스터 전체에 접근했다. Namespace `project-snake` 의 `backend-*`, `db1-*`, `db2-*`, `vault-*` Pod는 이름 접두사와 같은 `app` 라벨을 가진다. db·vault Pod는 자기 포트에서 HTTP로 응답한다.
 
 1. backend Pod를 `app` 라벨로 선택하는 NetworkPolicy `np-backend` 를 만든다.
 2. backend Pod의 나가는 트래픽은 `db1` Pod의 TCP 1111, `db2` Pod의 TCP 2222 로만 허용한다.
