@@ -12,3 +12,4 @@
 | # | 문제 | 도메인 | 배점 | 목표 | 링크 |
 |---|---|---|---|---|---|
 | x01 | Render a pinned Argo CD chart without CRDs, then install it | Cluster Arch | 7 | 7분 | [Q](q01_argocd_helm_template_pinned_version/question.md) · [S](q01_argocd_helm_template_pinned_version/solution.md) |
+| x02 | Create a PriorityClass one below the user maximum and apply it | Workloads | 5 | 5분 | [Q](q02_priorityclass_one_below_user_max/question.md) · [S](q02_priorityclass_one_below_user_max/solution.md) |
